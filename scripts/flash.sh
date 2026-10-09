@@ -9,5 +9,5 @@ if [ ! -e ./keeb-ce-mount ]; then
 	mkdir ./keeb-ce-mount
 fi
 sudo mount ${DEV} ./keeb-ce-mount
-sudo cp qmk_firmware/.build/keebio_iris_ce_rev1_FirstTry.uf2 ./keeb-ce-mount/
+sudo cp ./.build/keebio_iris_ce_rev1_FirstTry.uf2 ./keeb-ce-mount/
 sudo umount ./keeb-ce-mount
