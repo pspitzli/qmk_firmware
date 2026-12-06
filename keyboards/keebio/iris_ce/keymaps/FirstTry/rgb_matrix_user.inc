@@ -37,12 +37,18 @@ const RGB PROGMEM led_palette[] = {
 
 // e.g: A simple effect, self-contained within a single method
 static bool my_key_colors(effect_params_t* params) {
-  RGB_MATRIX_USE_LIMITS(led_min, led_max);
-  const RGB thisColor = led_palette[C_YEL];
-  for (uint8_t i = led_min; i < led_max; i++) {
-    rgb_matrix_set_color(i, thisColor.r, thisColor.g, thisColor.b);
-  }
-  return rgb_matrix_check_finished_leds(led_max);
+    RGB_MATRIX_USE_LIMITS(led_min, led_max);
+    uint8_t val = rgb_matrix_get_val();
+    const RGB thisColor = led_palette[C_YEL];
+    for (uint8_t i = led_min; i < led_max; i++) {
+        RGB_MATRIX_TEST_LED_FLAGS();
+        rgb_matrix_set_color(i,
+          (thisColor.r * val) / 255,
+          (thisColor.g * val) / 255,
+          (thisColor.b * val) / 255
+        );
+    }
+    return rgb_matrix_check_finished_leds(led_max);
 }
 
 #endif // RGB_MATRIX_CUSTOM_EFFECT_IMPLS
