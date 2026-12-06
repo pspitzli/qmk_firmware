@@ -35,13 +35,33 @@ const RGB PROGMEM led_palette[] = {
     [C_WHT]  = { 255, 255, 255 },
 };
 
+// Underglow color for each layer (index corresponds to layer number)
+const uint8_t PROGMEM underglow_layer_colors[] = {
+    [0] = C_OFF, // Layer 0: Blue underglow
+    [1] = C_CYN, // Layer 1: Cyan underglow
+    [2] = C_YEL, // Layer 2: Yellow underglow
+    [3] = C_RED, // Layer 3: Red underglow
+};
+
 // e.g: A simple effect, self-contained within a single method
 static bool my_key_colors(effect_params_t* params) {
     RGB_MATRIX_USE_LIMITS(led_min, led_max);
+    uint8_t layer = get_highest_layer(layer_state);
     uint8_t val = rgb_matrix_get_val();
-    const RGB thisColor = led_palette[C_YEL];
+
+    uint8_t ug_color_idx = C_OFF;
+    if (layer < sizeof(underglow_layer_colors)) {
+        ug_color_idx = pgm_read_byte(&underglow_layer_colors[layer]);
+    }
+    const RGB ug_c = led_palette[ug_color_idx];
+
     for (uint8_t i = led_min; i < led_max; i++) {
-        RGB_MATRIX_TEST_LED_FLAGS();
+        RGB thisColor = led_palette[C_OFF];
+        if (HAS_FLAGS(g_led_config.flags[i], LED_FLAG_UNDERGLOW)) {
+          thisColor = ug_c;
+        } else if (HAS_FLAGS(g_led_config.flags[i], LED_FLAG_KEYLIGHT)) {
+          thisColor = led_palette[C_YEL];
+        }
         rgb_matrix_set_color(i,
           (thisColor.r * val) / 255,
           (thisColor.g * val) / 255,
