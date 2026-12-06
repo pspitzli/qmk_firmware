@@ -31,14 +31,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [2] = LAYOUT(
 		    KC_F12 , KC_F1  , KC_F2  , KC_F3  , KC_F4  , KC_F5  ,                        KC_F6  , KC_F7  , KC_F8  , KC_F9  , KC_F10 , KC_F11 ,
-		    UG_PREV, UG_NEXT, UG_TOGG, _______, _______, _______,                        KC_HOME, KC_PGDN, KC_PGUP, KC_END , _______, _______,
-		    _______, _______, _______, KC_VOLU, KC_APP , _______,                        KC_LEFT, KC_DOWN, KC_UP  , KC_RGHT, _______, _______,
-		    _______, _______, _______, KC_VOLD, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
+		    _______, _______, UG_TOGG, _______, _______, _______,                        KC_HOME, KC_PGDN, KC_PGUP, KC_END , _______, _______,
+		    _______, _______, UG_VALU, KC_VOLU, KC_APP , _______,                        KC_LEFT, KC_DOWN, KC_UP  , KC_RGHT, _______, _______,
+		    _______, _______, UG_VALD, KC_VOLD, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
 		                                        KC_LALT, _______, _______,      _______, _______, _______
     ),
     [3] = LAYOUT(
 		    KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,                               KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
-		    QK_BOOT, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,                             KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, QK_BOOT,
+		    QK_BOOT, KC_NO, KC_NO, KC_NO, KC_NO, EE_CLR,                            EE_CLR, KC_NO, KC_NO, KC_NO, KC_NO, QK_BOOT,
 		    KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,                               KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
 		    KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,                 KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
 		                            KC_NO, _______, KC_NO,                 KC_NO, _______, KC_NO
@@ -48,5 +48,4 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #ifdef OTHER_KEYMAP_C
 #    include OTHER_KEYMAP_C
 #endif // OTHER_KEYMAP_C
-
 
